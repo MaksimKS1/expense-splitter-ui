@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Splitter — Распределение общих расходов</title>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div>
+        <h1>Expense Splitter</h1>
+        <p class="header-subtitle">Веб-интерфейс для учёта общих расходов и взаиморасчётов (ЛР №7)</p>
+      </div>
+      <div class="header-status">
+        <span id="status-pill" class="pill pill-idle">Не подключено</span>
+        <a id="docs-link" href="#" class="btn btn-ghost hidden" target="_blank" rel="noopener">API Docs</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="container connection-section">
+    <form id="connection-form" class="card connection-card">
+      <div class="field-grow">
+        <label for="api-url-input">Адрес сервера Expense Splitter</label>
+        <input
+          type="text"
+          id="api-url-input"
+          placeholder="127.0.0.1:8000 или http://localhost:8000"
+          autocomplete="off"
+          required
+        />
+      </div>
+      <div class="connection-actions">
+        <button type="submit" class="btn btn-primary">Подключить</button>
+        <button type="button" id="disconnect-btn" class="btn btn-neutral">Очистить</button>
+      </div>
+      <div id="connection-feedback" class="feedback feedback-full" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <main class="container">
+    <section id="welcome-card" class="card welcome-card">
+      <h2>Подключение к серверу из ЛР №6</h2>
+      <p>
+        Запустите Docker-контейнер <code>ghcr.io/maksimks1/expense-splitter:latest</code> на порту <code>8000</code>,
+        укажите адрес <code>127.0.0.1:8000</code> в поле выше и нажмите <strong>«Подключить»</strong>.
+      </p>
+      <p class="muted">
+        Адрес автоматически сохраняется в <code>localStorage</code> и восстанавливается при следующем открытии страницы.
+      </p>
+    </section>
+
+    <div id="app-workspace" class="workspace hidden">
+      <aside class="sidebar">
+        <section class="card">
+          <div class="card-head">
+            <h2>Новая группа</h2>
+            <button type="button" id="demo-group-btn" class="btn btn-small btn-neutral">Демо-группа</button>
+          </div>
+          <form id="create-group-form" class="stack-form">
+            <label>
+              Название группы *
+              <input type="text" id="group-name-input" maxlength="100" required placeholder="Например: Поездка в Казань" />
+            </label>
+            <label>
+              Участники (через запятую, минимум 2) *
+              <input type="text" id="group-members-input" required placeholder="Максим, Анна, Пётр" />
+            </label>
+            <button type="submit" class="btn btn-primary">Создать группу</button>
+            <div id="group-feedback" class="feedback" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Группы расходов</h2>
+            <button type="button" id="reload-groups-btn" class="btn btn-small btn-outline">Обновить</button>
+          </div>
+          <div id="groups-container" class="groups-list"></div>
+        </section>
+      </aside>
+
+      <section id="group-details-container" class="details-column">
+        <div class="card empty-box">
+          <h2>Выберите группу слева</h2>
+          <p class="muted">Или создайте новую, чтобы добавлять общие траты, видеть балансы и фиксировать погашение долгов.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
