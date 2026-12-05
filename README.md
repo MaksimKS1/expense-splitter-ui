@@ -43,3 +43,4 @@ npm run preview    # Локальный предпросмотр собранн�
 
 - **`.github/workflows/ci.yml`** — при создании Pull Request в `main` запускает три проверки: линтинг (`npm run lint`), автотесты (`npm run test`) и сборку (`npm run build`).
 - **`.github/workflows/deploy.yml`** — при изменении ветки `main` прогоняет проверки, собирает приложение и публикует каталог `dist/` на **GitHub Pages**.
+
